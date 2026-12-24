@@ -1,0 +1,8 @@
+# Repository documentation
+/README.md @YOUR_USERNAME
+
+# Python application
+/*.py @YOUR_USERNAME
+
+# CI workflows
+/.github/workflows/ @YOUR_USERNAME

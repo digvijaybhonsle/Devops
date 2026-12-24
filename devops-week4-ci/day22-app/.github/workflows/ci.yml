@@ -1,0 +1,60 @@
+name: Secure Node.js CI
+
+on:
+  push:
+    branches: [main]
+
+  pull_request:
+    branches: [main]
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  APP_NAME: day22-app
+  APP_ENV: testing
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    env:
+      NODE_VERSION: 22
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: Display build information
+        run: |
+          echo "Application: $APP_NAME"
+          echo "Environment: $APP_ENV"
+          echo "Repository: $GITHUB_REPOSITORY"
+          echo "Commit: $GITHUB_SHA"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run tests
+        run: npm test
+
+      - name: Build
+        run: npm run build
+
+      - name: Verify secret configuration
+        env:
+          API_KEY: ${{ secrets.EXTERNAL_API_KEY }}
+        run: |
+          if [ -z "$API_KEY" ]; then
+            echo "Secret is not configured"
+          else
+            echo "Secret is configured"
+          fi
