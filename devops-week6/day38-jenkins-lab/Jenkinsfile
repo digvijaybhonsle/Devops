@@ -11,28 +11,39 @@ pipeline {
 
         stage('Build') {
             steps {
-                echo 'Preparing application'
-                sh 'python3 --version'
-                sh 'python3 -m compileall -q app'
+                dir('devops-week6/day38-jenkins-lab') {
+                    echo 'Preparing application'
+                    sh 'python3 --version'
+                    sh 'python3 -m compileall -q app'
+                }
             }
         }
 
         stage('Install Dependencies') {
             steps {
-                sh 'python3 -m pip install -r requirements.txt'
+                dir('devops-week6/day38-jenkins-lab') {
+                    sh '''
+                        python3 -m venv .venv
+                        .venv/bin/pip install --upgrade pip
+                        .venv/bin/pip install -r requirements.txt
+                    '''
+                }
             }
         }
 
         stage('Test') {
             steps {
-                sh 'python3 -m pytest -v'
+                dir('devops-week6/day38-jenkins-lab') {
+                    sh '.venv/bin/pytest'
+                }
             }
         }
 
         stage('Complete') {
             steps {
-                echo 'Pipeline completed successfully'
+                echo 'Pipeline completed successfully!'
             }
         }
     }
 }
+
