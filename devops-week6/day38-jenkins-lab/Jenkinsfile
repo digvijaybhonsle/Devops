@@ -1,0 +1,38 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Checkout') {
+            steps {
+                echo 'Source code checkout'
+                checkout scm
+            }
+        }
+
+        stage('Build') {
+            steps {
+                echo 'Preparing application'
+                sh 'python3 --version'
+                sh 'python3 -m compileall -q app'
+            }
+        }
+
+        stage('Install Dependencies') {
+            steps {
+                sh 'python3 -m pip install -r requirements.txt'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                sh 'python3 -m pytest -v'
+            }
+        }
+
+        stage('Complete') {
+            steps {
+                echo 'Pipeline completed successfully'
+            }
+        }
+    }
+}
