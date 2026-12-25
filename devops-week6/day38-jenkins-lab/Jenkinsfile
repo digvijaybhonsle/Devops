@@ -38,7 +38,7 @@ pipeline {
         stage('Test') {
             steps {
                 dir('devops-week6/day38-jenkins-lab') {
-                    sh '.venv/bin/pytest'
+                    sh '.venv/bin/python -m pytest'
                 }
             }
         }
