@@ -1,0 +1,2 @@
+Deployment manifest
+Application file: ./application.txt
