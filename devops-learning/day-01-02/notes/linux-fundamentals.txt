@@ -1,0 +1,12 @@
+Day 1 and Day 2 - Linux Fundamentals
+
+1. Linux is an operating system kernel.
+2. Ubuntu is a Linux distribution.
+3. Bash is a shell.
+4. Root directory is /.
+5. /etc contains system configuration.
+6. /var/log contains log files.
+7. /home contains regular user home directories.
+8. Absolute paths start from /.
+9. Relative paths start from the current directory.
+10. pwd shows the current working directory.

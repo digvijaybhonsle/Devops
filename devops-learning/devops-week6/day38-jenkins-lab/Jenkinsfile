@@ -1,0 +1,53 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Checkout') {
+            steps {
+                echo 'Source code checkout'
+                checkout scm
+            }
+        }
+
+        stage('Build') {
+            steps {
+                dir('devops-week6/day38-jenkins-lab') {
+                    echo 'Preparing application'
+                    sh 'python3 --version'
+                    sh 'python3 -m compileall -q app'
+                }
+            }
+        }
+
+        stage('Install Dependencies') {
+            steps {
+                dir('devops-week6/day38-jenkins-lab') {
+                    sh '''
+                        python3 -m venv .venv
+                        .venv/bin/pip install --upgrade pip
+                        if [ -f requirements.txt ]; then
+                            .venv/bin/pip install -r requirements.txt
+                        else
+                            .venv/bin/pip install pytest
+                        fi
+                    '''
+                }
+            }
+        }
+
+        stage('Test') {
+            steps {
+                dir('devops-week6/day38-jenkins-lab') {
+                    sh '.venv/bin/python -m pytest'
+                }
+            }
+        }
+
+        stage('Complete') {
+            steps {
+                echo 'Pipeline completed successfully!'
+            }
+        }
+    }
+}
+

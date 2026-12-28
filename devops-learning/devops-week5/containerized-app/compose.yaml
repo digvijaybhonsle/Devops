@@ -1,0 +1,25 @@
+services:
+  api:
+    build:
+      context: .
+      network: host
+    container_name: week5-api
+    ports:
+      - "8085:8000"
+    environment:
+      APP_ENV: development
+      REDIS_URL: redis://redis:6379/0
+    depends_on:
+      - redis
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: week5-redis
+    volumes:
+      - redis-data:/data
+    command: redis-server --appendonly yes
+    restart: unless-stopped
+
+volumes:
+  redis-data:
