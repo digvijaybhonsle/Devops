@@ -1,0 +1,5 @@
+aws_region          = "ap-south-1"
+project_name        = "week8-ansible-lab"
+allowed_client_cidr = "106.205.4.77/32"
+public_key_path     = "~/.ssh/week8-ansible.pub"
+instance_type       = "t3.micro"

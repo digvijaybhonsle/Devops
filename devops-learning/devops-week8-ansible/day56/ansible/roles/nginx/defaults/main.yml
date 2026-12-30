@@ -1,0 +1,4 @@
+---
+app_name: week8-terraform-ansible
+app_environment: production
+app_port: 80

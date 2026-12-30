@@ -1,0 +1,69 @@
+---
+- name: Configure local Nginx web server
+  hosts: local
+  become: true
+
+  vars:
+    app_name: orders-api
+    app_port: 8091
+    app_environment: development
+
+  tasks:
+    - name: Update apt package cache
+      ansible.builtin.apt:
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Install Nginx
+      ansible.builtin.apt:
+        name: nginx
+        state: present
+
+    - name: Create application web directory
+      ansible.builtin.file:
+        path: /var/www/week8
+        state: directory
+        owner: root
+        group: root
+        mode: "0755"
+
+    - name: Deploy application page
+      ansible.builtin.template:
+        src: templates/index.html.j2
+        dest: /var/www/week8/index.html
+        owner: root
+        group: root
+        mode: "0644"
+
+    - name: Configure Nginx virtual host
+      ansible.builtin.template:
+        src: templates/nginx.conf.j2
+        dest: /etc/nginx/sites-available/week8-lab
+        owner: root
+        group: root
+        mode: "0644"
+      notify: Reload nginx
+
+    - name: Enable Nginx virtual host
+      ansible.builtin.file:
+        src: /etc/nginx/sites-available/week8-lab
+        dest: /etc/nginx/sites-enabled/week8-lab
+        state: link
+      notify: Reload nginx
+
+    - name: Validate Nginx configuration
+      ansible.builtin.command:
+        cmd: nginx -t
+      changed_when: false
+
+    - name: Ensure Nginx is running
+      ansible.builtin.service:
+        name: nginx
+        state: started
+        enabled: true
+
+  handlers:
+    - name: Reload nginx
+      ansible.builtin.service:
+        name: nginx
+        state: reloaded

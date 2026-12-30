@@ -1,0 +1,7 @@
+---
+- name: Configure application server
+  hosts: local
+  become: true
+
+  roles:
+    - nginx
