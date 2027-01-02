@@ -1,0 +1,16 @@
+variable "domain_name" {
+  type = string
+}
+
+locals {
+  mime_types = {
+    "html" = "text/html"
+    "css"  = "text/css"
+    "js"   = "application/javascript"
+    "json" = "application/json"
+    "png"  = "image/png"
+    "jpg"  = "image/jpeg"
+    "svg"  = "image/svg+xml"
+    "ico"  = "image/x-icon"
+  }
+}
